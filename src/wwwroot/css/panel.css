@@ -1,0 +1,270 @@
+/* DSN Now Wallpaper — complete focus / spacecraft / antenna / signal panel */
+
+.panel {
+  position: relative;
+  z-index: 5;
+  align-self: stretch;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(18px, 1.5vw, 30px) clamp(18px, 1.45vw, 28px) clamp(14px, 1.1vw, 20px);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow:
+    0 30px 90px rgba(0, 0, 0, .55),
+    inset 0 1px 0 rgba(255, 255, 255, .045);
+  backdrop-filter: blur(16px) saturate(115%);
+  -webkit-backdrop-filter: blur(16px) saturate(115%);
+  overflow: hidden;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex: 0 0 auto;
+}
+.kicker {
+  font-size: .56rem;
+  letter-spacing: .26em;
+  color: var(--dim);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.chip {
+  flex: 0 0 auto;
+  font-size: .58rem;
+  letter-spacing: .14em;
+  color: #a9cdea;
+  border: 1px solid rgba(135, 168, 201, .34);
+  border-radius: 999px;
+  padding: .18rem .58rem .14rem;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.focus-name {
+  flex: 0 0 auto;
+  margin: .7rem 0 .3rem;
+  font-size: clamp(1.32rem, 1.5vw, 1.78rem);
+  font-weight: 300;
+  line-height: 1.14;
+  letter-spacing: .01em;
+  color: var(--ink-bright);
+  overflow-wrap: anywhere;
+}
+.focus-sub {
+  flex: 0 0 auto;
+  font-size: .6rem;
+  letter-spacing: .15em;
+  color: var(--dim);
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.target-chips {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .32rem;
+  margin-top: .62rem;
+  min-height: 0;
+}
+.target-chips:empty { display: none; }
+.target-chip {
+  font: inherit;
+  font-size: .54rem;
+  letter-spacing: .1em;
+  color: var(--accent);
+  background: rgba(135, 168, 201, .06);
+  border: 1px solid rgba(135, 168, 201, .22);
+  border-radius: 3px;
+  padding: .14rem .42rem .1rem;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+.target-chip:hover { border-color: rgba(135, 168, 201, .5); color: #e7eef6; }
+.target-chip.is-selected {
+  background: rgba(135, 168, 201, .22);
+  border-color: rgba(135, 168, 201, .55);
+  color: #f2f7fc;
+}
+
+/* --- body ------------------------------------------------------------ */
+.panel-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-top: clamp(12px, 1.5vh, 20px);
+  padding-top: clamp(10px, 1.2vh, 16px);
+  border-top: 1px solid var(--line);
+  overflow: hidden auto;
+  scrollbar-width: none;
+  display: flex;
+  flex-direction: column;
+}
+.panel-body::-webkit-scrollbar { display: none; }
+
+.block { flex: 0 0 auto; margin-bottom: clamp(11px, 1.55vh, 18px); }
+.block:last-child { margin-bottom: 0; }
+.block h2 {
+  margin: 0 0 clamp(7px, .9vh, 10px);
+  padding: .22rem .55rem .18rem;
+  background: rgba(51, 51, 51, .52);
+  border-radius: 2px;
+  font-size: .56rem;
+  font-weight: 400;
+  letter-spacing: .20em;
+  color: #9aa3ab;
+  text-transform: uppercase;
+}
+
+.row { margin-bottom: clamp(6px, .8vh, 9px); }
+.row:last-child { margin-bottom: 0; }
+.row .k {
+  display: block;
+  margin-bottom: .12rem;
+  font-size: .54rem;
+  letter-spacing: .16em;
+  color: var(--dim);
+  text-transform: uppercase;
+}
+.row .v {
+  display: block;
+  font-size: clamp(.98rem, .98vw, 1.2rem);
+  font-weight: 300;
+  line-height: 1.22;
+  color: #e3ebf3;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.row .v b { font-weight: 400; color: #bcd7ee; }
+.row .v.is-dim { color: #8794a2; }
+.row .v small {
+  font-size: .64em;
+  color: var(--accent);
+  letter-spacing: .04em;
+  margin-left: .25em;
+  font-weight: 400;
+}
+.row .v .sub {
+  display: block;
+  margin-top: .12rem;
+  font-size: .62em;
+  color: var(--dim);
+  letter-spacing: .04em;
+}
+.row .v sup { font-size: .62em; vertical-align: super; line-height: 0; }
+
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 clamp(12px, 1.1vw, 20px);
+}
+
+/* multiple signals keep their own compact source label */
+.signal-block + .signal-block {
+  margin-top: .45rem;
+  padding-top: .38rem;
+  border-top: 1px dashed rgba(135, 168, 201, .12);
+}
+
+.panel-empty {
+  padding: .6rem 0;
+  font-size: .66rem;
+  letter-spacing: .14em;
+  color: var(--dim);
+  text-transform: uppercase;
+}
+.panel-empty .hint {
+  display: block;
+  margin-top: .5rem;
+  font-size: .56rem;
+  letter-spacing: .06em;
+  color: var(--dim-2);
+  text-transform: none;
+  line-height: 1.5;
+}
+
+/* --- signal strip (decorative, fills the panel bottom) ---------------- */
+.signal-strip {
+  flex: 0 0 auto;
+  margin-top: auto;
+  padding-top: clamp(10px, 1.4vh, 18px);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-top: 1px dashed rgba(135, 168, 201, .12);
+}
+.signal-strip .wave {
+  flex: 1 1 auto;
+  height: clamp(20px, 2.6vh, 30px);
+  overflow: visible;
+}
+.signal-strip .wave path {
+  fill: none;
+  stroke: rgba(90, 209, 255, .58);
+  stroke-width: 1.1;
+  stroke-dasharray: 3 4;
+  animation: dsn-wave 7s linear infinite;
+}
+.signal-strip .label {
+  flex: 0 0 auto;
+  font-size: .5rem;
+  letter-spacing: .20em;
+  color: rgba(135, 168, 201, .48);
+  text-transform: uppercase;
+}
+@keyframes dsn-wave {
+  to { stroke-dashoffset: -140; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .signal-strip .wave path { animation: none; }
+}
+
+/* --- footer ---------------------------------------------------------- */
+.panel-foot {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+  margin-top: clamp(8px, 1vh, 14px);
+  padding-top: .55rem;
+  border-top: 1px solid var(--line);
+  font-size: .5rem;
+  letter-spacing: .15em;
+  color: var(--dim-2);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.panel-foot #panelStatus { color: var(--dim); }
+body[data-status="live"] .panel-foot #panelStatus { color: rgba(88, 224, 168, .85); }
+body[data-status="stale"] .panel-foot #panelStatus { color: rgba(224, 163, 90, .9); }
+body[data-status="offline"] .panel-foot #panelStatus { color: rgba(224, 106, 106, .9); }
+
+@media (max-height: 820px) {
+  .focus-name { margin: .5rem 0 .25rem; font-size: clamp(1.2rem, 1.45vw, 1.55rem); }
+  .panel-body { margin-top: .6rem; padding-top: .55rem; }
+  .block { margin-bottom: .9rem; }
+  .block h2 { margin-bottom: .5rem; }
+  .row { margin-bottom: .5rem; }
+  .row .v { font-size: clamp(.86rem, .88vw, 1rem); }
+  .panel { padding: .9rem 1rem .7rem; }
+  .target-chips { margin-top: .45rem; }
+}
+
+/* 768p-class screens: drop the decorative strip and tighten the readout */
+@media (max-height: 780px) {
+  .signal-strip { display: none; }
+  .focus-name { font-size: 1.14rem; margin: .38rem 0 .2rem; }
+  .focus-sub { font-size: .54rem; }
+  .block { margin-bottom: .55rem; }
+  .block h2 { margin-bottom: .32rem; padding: .16rem .45rem .12rem; }
+  .row { margin-bottom: .32rem; }
+  .row .v { font-size: .8rem; }
+  .panel-body { margin-top: .45rem; padding-top: .42rem; }
+}

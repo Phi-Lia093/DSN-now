@@ -1,0 +1,22 @@
+{
+  "pollInterval": {
+    "value": 5,
+    "type": "slider",
+    "text": "Refresh interval (seconds)",
+    "help": "5 seconds matches NASA DSN Now. Increase it to reduce power usage.",
+    "step": 1,
+    "min": 5,
+    "max": 60
+  },
+  "showSignals": {
+    "value": true,
+    "type": "checkbox",
+    "text": "Show antenna signal effects",
+    "help": "Hides the official transmit/receive GIFs to reduce GPU/CPU load."
+  },
+  "showOrbits": {
+    "value": true,
+    "type": "checkbox",
+    "text": "Show orbit decoration"
+  }
+}

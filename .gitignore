@@ -1,0 +1,25 @@
+# OS / editor
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vs/
+.vscode/
+*.user
+*.suo
+
+# .NET build output
+src/shell-dotnet/bin/
+src/shell-dotnet/obj/
+src/shell-dotnet/wwwroot.zip
+
+# local build/package output (release/ holds the v1.0 binaries)
+dist/
+
+# portable toolchain (downloaded locally, not part of the repo)
+tools/dotnet/
+tools/nuget-packages/
+tools/nuget-scratch/
+tools/temp/
+
+# analysis scratch (raw page snapshots, screenshots, probes)
+_analysis/

@@ -1,0 +1,216 @@
+/* DSN Now Wallpaper — base tokens, shell, header, ambient */
+:root {
+  --bg: #05070a;
+  --ink: #c9d4e0;
+  --ink-bright: #e7eef6;
+  --dim: #6f7d8c;
+  --dim-2: #4d5a68;
+  --accent: #87a8c9;
+  --hot: #5ad1ff;
+  --ok: #58e0a8;
+  --warn: #e0a35a;
+  --bad: #e06a6a;
+  --line: rgba(135, 168, 201, .15);
+  --line-strong: rgba(135, 168, 201, .28);
+  --panel: rgba(9, 14, 21, .62);
+  --panel-solid: #0b1017;
+
+  --pad-x: clamp(24px, 3.6vw, 68px);
+  --panel-w: clamp(336px, 23.2vw, 470px);
+  --header-h: clamp(62px, 8.6vh, 90px);
+  --dish-w: clamp(54px, 4.6vw, 92px);
+  --art-h: clamp(58px, 8.4vh, 94px);
+  --stage-bottom: clamp(34px, 5.6vh, 64px);
+
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+html {
+  font-size: clamp(13px, 0.8333vw, 17px);
+}
+
+body {
+  font-family: "Segoe UI", "Helvetica Neue", Arial, "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+  user-select: none;
+  cursor: default;
+}
+
+.wall {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  padding: 0 var(--pad-x);
+  overflow: hidden;
+  background:
+    radial-gradient(1200px 700px at 16% 6%, rgba(38, 62, 88, .30), transparent 62%),
+    radial-gradient(900px 620px at 90% 94%, rgba(28, 46, 66, .28), transparent 60%),
+    radial-gradient(760px 520px at 58% 44%, rgba(16, 26, 38, .55), transparent 72%),
+    linear-gradient(160deg, #070a0f 0%, #04060a 55%, #05080c 100%);
+}
+
+/* --- ambient layers -------------------------------------------------- */
+.stars, .grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.stars {
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(200, 220, 240, .55), transparent 100%),
+    radial-gradient(1px 1px at 27% 64%, rgba(180, 205, 230, .38), transparent 100%),
+    radial-gradient(1.5px 1.5px at 44% 30%, rgba(200, 225, 245, .45), transparent 100%),
+    radial-gradient(1px 1px at 58% 12%, rgba(180, 205, 230, .30), transparent 100%),
+    radial-gradient(1px 1px at 74% 48%, rgba(200, 220, 240, .34), transparent 100%),
+    radial-gradient(1px 1px at 91% 24%, rgba(180, 205, 230, .40), transparent 100%),
+    radial-gradient(1px 1px at 8% 82%, rgba(180, 205, 230, .30), transparent 100%),
+    radial-gradient(1px 1px at 35% 88%, rgba(200, 225, 245, .26), transparent 100%),
+    radial-gradient(1px 1px at 66% 78%, rgba(180, 205, 230, .32), transparent 100%),
+    radial-gradient(1px 1px at 85% 66%, rgba(200, 225, 245, .22), transparent 100%);
+}
+.grid {
+  background-image:
+    linear-gradient(rgba(120, 150, 180, .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 150, 180, .035) 1px, transparent 1px);
+  background-size: 80px 80px;
+  -webkit-mask-image: radial-gradient(1200px 800px at 58% 48%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(1200px 800px at 58% 48%, #000 0%, transparent 78%);
+}
+
+/* --- header ---------------------------------------------------------- */
+.topbar {
+  position: relative;
+  z-index: 5;
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+.brand { display: flex; flex-direction: column; gap: .5rem; }
+.brand-block {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+  padding: 0 0 clamp(8px, 1.2vh, 16px);
+}
+.brand-block .brand-main { font-size: clamp(1.3rem, 1.2vw, 1.6rem); }
+.brand-sub {
+  font-size: .62rem;
+  letter-spacing: .30em;
+  color: var(--dim);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.brand-main {
+  display: flex;
+  align-items: baseline;
+  gap: .8rem;
+  font-size: 1.85rem;
+  font-weight: 200;
+  letter-spacing: .30em;
+  color: #dce7f2;
+  line-height: 1;
+  white-space: nowrap;
+}
+.brand-main b { font-weight: 300; color: var(--accent); }
+.brand-tag {
+  font-size: .56rem;
+  letter-spacing: .22em;
+  color: var(--dim-2);
+  border: 1px solid rgba(135, 168, 201, .18);
+  border-radius: 999px;
+  padding: .18rem .55rem .14rem;
+  transform: translateY(-.28rem);
+}
+
+.top-status {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  font-size: .62rem;
+  letter-spacing: .20em;
+  text-transform: uppercase;
+  color: var(--dim);
+  white-space: nowrap;
+}
+.top-status .sep { color: rgba(135, 168, 201, .30); }
+.status-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--dim);
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  transition: background .3s, box-shadow .3s;
+}
+body[data-status="live"] .status-dot { background: var(--ok); box-shadow: 0 0 10px rgba(88, 224, 168, .8); }
+body[data-status="stale"] .status-dot { background: var(--warn); box-shadow: 0 0 10px rgba(224, 163, 90, .7); }
+body[data-status="offline"] .status-dot { background: var(--bad); box-shadow: 0 0 10px rgba(224, 106, 106, .7); }
+body[data-status="offline"] #statusText { color: rgba(224, 106, 106, .9); }
+body[data-status="stale"] #statusText { color: rgba(224, 163, 90, .9); }
+
+/* --- stage ----------------------------------------------------------- */
+.stage {
+  position: relative;
+  z-index: 3;
+  height: calc(100vh - var(--header-h) - var(--stage-bottom));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--panel-w);
+  gap: clamp(22px, 3vw, 56px);
+}
+.left {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.ambient {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  pointer-events: none;
+}
+.orbits {
+  position: absolute;
+  left: -6%;
+  top: 2%;
+  width: 88%;
+  height: 82%;
+  opacity: .55;
+  overflow: visible;
+}
+.orbits ellipse {
+  fill: none;
+  stroke: rgba(135, 168, 201, .10);
+  stroke-width: 1;
+}
+.orbits ellipse:nth-child(2) { stroke: rgba(135, 168, 201, .065); }
+.orbits ellipse:nth-child(3) { stroke: rgba(135, 168, 201, .04); }
+
+.attrib {
+  position: absolute;
+  left: var(--pad-x);
+  bottom: calc(var(--stage-bottom) + .15rem);
+  z-index: 4;
+  font-size: .54rem;
+  letter-spacing: .18em;
+  color: rgba(111, 125, 140, .48);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* --- utility --------------------------------------------------------- */
+.mono { font-variant-numeric: tabular-nums; }
+.hidden { display: none !important; }
+.no-orbits .orbits { display: none !important; }

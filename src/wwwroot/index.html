@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSN Now Wallpaper</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/panel.css">
+<link rel="stylesheet" href="css/deck.css">
+</head>
+<body>
+<div class="wall">
+  <div class="stars" aria-hidden="true"></div>
+  <div class="grid" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="top-status">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusText">Connecting</span>
+      <span class="sep">/</span>
+      <span id="statusUpdated">—</span>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="left">
+      <div class="ambient" aria-hidden="true">
+        <svg class="orbits" viewBox="0 0 1200 860" preserveAspectRatio="xMidYMid slice">
+          <ellipse cx="560" cy="430" rx="520" ry="180" transform="rotate(-14 560 430)"/>
+          <ellipse cx="560" cy="430" rx="400" ry="132" transform="rotate(-14 560 430)"/>
+          <ellipse cx="560" cy="430" rx="270" ry="86" transform="rotate(-14 560 430)"/>
+        </svg>
+      </div>
+
+      <div class="brand-block">
+        <div class="brand-sub">JPL · Caltech — Deep Space Network</div>
+        <div class="brand-main">DSN <b>NOW</b><span class="brand-tag">Unofficial</span></div>
+      </div>
+
+      <div class="deck" id="deck" aria-label="Deep Space Network antennas">
+        <div class="deck-row" id="deckRow1"></div>
+        <div class="deck-row" id="deckRow2"></div>
+      </div>
+    </section>
+
+    <aside class="panel" id="panel">
+      <div class="panel-head">
+        <div class="kicker">Focus · Deep Space Link</div>
+        <div class="chip" id="focusChip">—</div>
+      </div>
+      <h1 class="focus-name" id="focusName">Acquiring signal…</h1>
+      <div class="focus-sub" id="focusSub">Waiting for DSN telemetry</div>
+      <div class="target-chips" id="targetChips"></div>
+
+      <div class="panel-body" id="panelBody">
+        <div class="empty">Waiting for the first data frame…</div>
+      </div>
+
+      <div class="panel-foot">
+        <span id="panelStatus">Connecting</span>
+        <span id="panelSource">Data: NASA / JPL-Caltech DSN</span>
+      </div>
+    </aside>
+  </main>
+
+</div>
+
+<script src="js/config-snapshot.js"></script>
+<script src="js/demo-feed.js"></script>
+<script src="js/format.js"></script>
+<script src="js/parse.js"></script>
+<script src="js/api.js"></script>
+<script src="js/store.js"></script>
+<script src="js/render.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

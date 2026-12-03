@@ -1,0 +1,20 @@
+# Normalize text line endings; keep release binaries untouched.
+* text=auto
+
+*.cs       text diff=csharp
+*.csproj   text
+*.json     text
+*.md       text
+*.html     text
+*.css      text
+*.js       text
+*.py       text
+*.xml      text
+*.txt      text
+
+*.exe      binary
+*.zip      binary
+*.png      binary
+*.gif      binary
+*.ico      binary
+*.jpg      binary

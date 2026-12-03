@@ -1,0 +1,22 @@
+DSN Now Wallpaper — Unofficial
+================================
+
+This is an unofficial project. It is not affiliated with, endorsed by, or
+sponsored by NASA, the Jet Propulsion Laboratory (JPL), or Caltech.
+
+Data and imagery
+----------------
+- Live data: NASA/JPL-Caltech Deep Space Network, https://eyes.nasa.gov/dsn/data/dsn.xml
+- Configuration / spacecraft map: https://eyes.nasa.gov/apps/dsn-now/config.xml
+- Antenna line art, transmit/receive signal GIFs, national flags and DSN Now
+  page assets: NASA/JPL-Caltech DSN Now, https://eyes.nasa.gov/apps/dsn-now/dsn.html
+- NASA content is generally not subject to copyright in the United States;
+  NASA, JPL and DSN names and logos are trademarks and are used here only for
+  factual attribution. No official logo is used as the application icon.
+
+Code
+----
+GPL-3.0. See LICENSE.
+
+The software is provided "as is", without warranty of any kind. The data feed
+is a public but unofficial endpoint and may change or disappear at any time.
